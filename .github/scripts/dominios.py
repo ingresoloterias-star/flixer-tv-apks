@@ -41,14 +41,24 @@ def main():
     cambios = []
     for sitio, marca in MARCAS.items():
         lista = datos.get(sitio, [])
+        # Se busca el primer dominio que ande (o adonde lleva) y se lo deja
+        # primero: así la app no pierde tiempo probando uno caído al abrir.
         for dominio in lista[:REVISAR]:
             final = destino(dominio)
             print(f"{sitio}: {dominio} -> {final}")
-            if not final or final == dominio or final in lista:
+            if not final:
                 continue
             if not re.search(marca, final) or not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", final):
                 print(f"  {final} no parece de {marca}, no se agrega")
                 continue
+            if final in lista:
+                if lista[0] != final:
+                    # Ya estaba en la lista pero más atrás (el primero se cayó
+                    # o redirige a este): pasa adelante.
+                    lista.remove(final)
+                    lista.insert(0, final)
+                    cambios.append(f"{sitio}: {final} pasa primero (desde {dominio})")
+                break
             # Que el nuevo responda por sí mismo antes de ponerlo primero.
             if destino(final) != final:
                 print(f"  {final} no responde bien, no se agrega")
