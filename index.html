@@ -171,9 +171,9 @@
        el aparato esté casi lleno. Desde la v1.3.0 también se instala en un
        celular y limpia un TV box enchufado por cable OTG (depuración USB):
        revisa, saca el malware, borra descargas e instala APKs en el TV box.
-       Desde la v1.4.0 detecta el launcher que reinstala el malware y le bloquea la carpeta de descargas (Download/app). Desde la v1.5.0 conoce también el malware de los TV box Rockchip "MXQ-4K" (netservice, lssa, systemguard). Desde la v1.5.1 los textos dicen "1 app" en vez de "1 de malware". Desde la v1.6.0: se actualiza solo (mira limpiador.json de esta página: al publicar una versión nueva, subir el APK y el versionCode ahí), botón "Bajar apps" que lee las fichas de esta página y las instala (por cable o con ADB/root, sin preguntar), "Borrar descargas" con Telegram/Aptoide, "Marcar todos" y lo de adentro de Downloader/Chrome por ADB en Android 11+, y Xuper NF / Mi Hogar (com.android.mgstxNF) ya no sale como sospechosa. Este APK es la v1.6.0. -->
+       Desde la v1.4.0 detecta el launcher que reinstala el malware y le bloquea la carpeta de descargas (Download/app). Desde la v1.5.0 conoce también el malware de los TV box Rockchip "MXQ-4K" (netservice, lssa, systemguard). Desde la v1.5.1 los textos dicen "1 app" en vez de "1 de malware". Desde la v1.6.0: se actualiza solo (mira limpiador.json de esta página: al publicar una versión nueva, subir el APK y el versionCode ahí), botón "Bajar apps" que lee las fichas de esta página y las instala (por cable o con ADB/root, sin preguntar), "Borrar descargas" con Telegram/Aptoide, "Marcar todos" y lo de adentro de Downloader/Chrome por ADB en Android 11+, y Xuper NF / Mi Hogar (com.android.mgstxNF) ya no sale como sospechosa. Desde la v1.7.0: "Inicio limpio" (baja Inicio TV, la pone de pantalla de inicio con cmd package set-home-activity y desactiva el launcher de fábrica; se puede volver atrás, queda anotado en /data/local/tmp/limpiador-inicio-viejo.txt) y "Limpieza automática" (al prender y cada 6 h, con lista de apps que no se tocan). Este APK es la v1.7.0. -->
   <h2>¿El TV box no deja instalar apps o anda lento?</h2>
-  <p class="bajada">Muchos TV box vienen con programas escondidos que se instalan solos, usan tu internet y llenan la memoria. El Limpiador los encuentra y los saca (también los que vienen metidos en el sistema), borra lo que bajaste con Downloader, Chrome o Telegram, y baja e instala las apps de esta página. Se actualiza solo. Pesa menos de 1 MB: entra aunque la memoria esté llena. Si el TV box no deja instalar nada, instalalo en tu celular y limpialo desde ahí con un cable OTG.</p>
+  <p class="bajada">Muchos TV box vienen con programas escondidos que se instalan solos, usan tu internet y llenan la memoria. El Limpiador los encuentra y los saca (también los que vienen metidos en el sistema), borra lo que bajaste con Downloader, Chrome o Telegram, y baja e instala las apps de esta página. Puede limpiar solo cada vez que prendés el TV box (dejando las apps que elijas) y cambiar la pantalla de inicio de fábrica por Inicio TV, una limpia. Se actualiza solo. Pesa menos de 1 MB: entra aunque la memoria esté llena. Si el TV box no deja instalar nada, instalalo en tu celular y limpialo desde ahí con un cable OTG.</p>
   <div class="apps">
     <a class="app" data-min="5.0" href="limpiador-tvbox.apk">
       <svg class="icono" viewBox="0 0 96 96" aria-hidden="true">
@@ -183,6 +183,19 @@
       </svg>
       <p class="nombre">Limpiador TV Box</p>
       <p class="que">Malware, descargas y apps · 0,7 MB</p>
+      <span class="boton">Bajar e instalar</span>
+    </a>
+    <!-- Inicio TV (ar.com.iniciotv, proyecto C:\Users\gomez\InicioTV, firma de Flixer): pantalla de inicio
+         sencilla para reemplazar la de fábrica (que en el MX9 instalaba malware). Favoritas, "Todas las apps"
+         con Configuración, Descargas y el Limpiador. Se actualiza sola con inicio.json de esta página
+         (al publicar: subir inicio-tv.apk y el versionCode). El Limpiador la instala con "Inicio limpio". -->
+    <a class="app" data-min="5.0" href="inicio-tv.apk">
+      <svg class="icono" viewBox="0 0 96 96" aria-hidden="true">
+        <rect width="96" height="96" fill="#1565C0"/>
+        <path d="M48,18 L76,43 H68 V76 H55 V58 H41 V76 H28 V43 H20 Z" fill="#fff"/>
+      </svg>
+      <p class="nombre">Inicio TV</p>
+      <p class="que">Pantalla de inicio limpia · 0,6 MB</p>
       <span class="boton">Bajar e instalar</span>
     </a>
   </div>
